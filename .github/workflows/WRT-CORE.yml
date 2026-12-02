@@ -132,10 +132,13 @@ jobs:
           echo "WRT_HASH=$WRT_HASH" >> $GITHUB_ENV
           echo "WRT_CACHE_KEY=$WRT_CACHE_PREFIX-$WRT_HASH" >> $GITHUB_ENV
           echo "cache_key=$WRT_CACHE_PREFIX-$WRT_HASH" >> "$GITHUB_OUTPUT"
-      # ========== 注入 files/ + 本地 package（athena-led 全家桶） ==========
+
+      # ========== 注入 files/ + 本地 package（athena-led 全家桶）+ 清理国内镜像源 ==========
       - name: Inject Files & Local Packages
         run: |
           mkdir -p "$GITHUB_WORKSPACE/wrt"
+
+          # 注入 files/
           if [ -d "$GITHUB_WORKSPACE/files" ]; then
             mkdir -p "$GITHUB_WORKSPACE/wrt/files"
             rsync -a "$GITHUB_WORKSPACE/files/" "$GITHUB_WORKSPACE/wrt/files/"
@@ -144,6 +147,7 @@ jobs:
             echo "ℹ️ 未检测到 files/，跳过"
           fi
 
+          # 注入本地 package
           for PKG in athena-led luci-app-athena-led; do
             if [ -d "$GITHUB_WORKSPACE/package/$PKG" ]; then
               mkdir -p "$GITHUB_WORKSPACE/wrt/package/$PKG"
@@ -158,7 +162,7 @@ jobs:
               echo "⚠️ 未检测到 package/$PKG，跳过"
             fi
           done
-      # ========== 注入结束 ==========
+
           # GitHub Action 移除国内下载源
           PROJECT_MIRRORS_FILE="./scripts/projectsmirrors.json"
           if [ -f "$PROJECT_MIRRORS_FILE" ]; then
@@ -166,6 +170,7 @@ jobs:
               "$PROJECT_MIRRORS_FILE" > "$PROJECT_MIRRORS_FILE.tmp"
             mv -- "$PROJECT_MIRRORS_FILE.tmp" "$PROJECT_MIRRORS_FILE"
           fi
+      # ========== 注入结束 ==========
 
       - name: Check Scripts
         run: |
