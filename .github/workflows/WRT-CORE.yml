@@ -205,6 +205,22 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      # ========== 锁 libwebsockets 4.5.8（必须在 defconfig 之前，防拉到冲突的 libwebsockets-23）==========
+      - name: Pin libwebsockets to 4.5.8 for ttyd
+        run: |
+          cd ./wrt/
+          LWS_FILE=$(find ./feeds/packages/ -maxdepth 3 -type f -path "*/libwebsockets/Makefile" | head -1)
+          if [ -n "$LWS_FILE" ]; then
+            sed -i 's/^PKG_VERSION:=.*/PKG_VERSION:=4.5.8/' "$LWS_FILE"
+            sed -i 's/^PKG_RELEASE:=.*/PKG_RELEASE:=2/' "$LWS_FILE"
+            sed -i 's/^PKG_HASH:=.*/PKG_HASH:=b6ade658f4af3a823d0dc806ae5ef0623f0f4f5e2aeb895a0f77c4783840c30e/' "$LWS_FILE"
+            echo "✓ libwebsockets pinned to 4.5.8 (provides so.23 for ttyd)"
+          else
+            echo "✗ libwebsockets Makefile not found!"
+            exit 1
+          fi
+      # ========== 锁版本结束 ==========
+
       - name: Custom Packages
         run: |
           cd ./wrt/
