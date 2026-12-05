@@ -99,8 +99,8 @@ UPDATE_PACKAGE "luci-app-linkease" "linkease/nas-packages-luci" "main"
 UPDATE_PACKAGE "luci-app-store" "linkease/istore" "main"
 
 #  luci-theme-carbon
-UPDATE_PACKAGE "luci-theme-carbon" "mrjoechen/luci-theme-carbon" "main"
-# UPDATE_PACKAGE "luci-theme-carbon" "577090447/luci-theme-carbon" "main"
+# UPDATE_PACKAGE "luci-theme-carbon" "mrjoechen/luci-theme-carbon" "main"
+UPDATE_PACKAGE "luci-theme-carbon" "577090447/luci-theme-carbon" "main"
 
 #更新软件包版本
 UPDATE_VERSION() {
