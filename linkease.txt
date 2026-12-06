@@ -1,0 +1,7 @@
+
+config linkease
+	option port '8897'
+	option enabled '1'
+	option allowPublic '0'
+	option preconfig 'WMm72j2SwkUESvReHW6Ih-yzbXJAeB_8XHdKinQyDEtpSSPZH2o0ciIGk7BRwMSGn1qvg3Pp-o5DseJRviTmU50DqfGbMFNMOBvbE1Wo0DO5iqQYlEu6-T2obX_OKb0qVltjGV8Wak61m0nQOd1a2g'
+
