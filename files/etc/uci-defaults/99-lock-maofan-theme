@@ -1,11 +1,7 @@
 #!/bin/sh
 
-# 锁定 MaoFan 主题为默认，防止回退到 bootstrap
+# 锁定 MaoFan 为默认主题
 uci set luci.main.mediaurlbase='/luci-static/maofan'
-uci commit luci
-
-# 同时删掉 bootstrap 的主题注册（如果它还在的话）
-uci delete luci.themes.Bootstrap 2>/dev/null
 uci commit luci
 
 exit 0
