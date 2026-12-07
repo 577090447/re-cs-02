@@ -1,13 +1,13 @@
 # ==================== 主题 ====================
 CONFIG_PACKAGE_luci-theme-bootstrap=y
 CONFIG_PACKAGE_luci-theme-carbon=y
-CONFIG_PACKAGE_luci-theme-design=n
-CONFIG_PACKAGE_luci-theme-vantage=n
 
-# ==================== Vantage 管理面板 ====================
-CONFIG_PACKAGE_luci-app-vantage=n
-CONFIG_PACKAGE_luci-app-vantage-aps=n
-CONFIG_PACKAGE_luci-app-vantage-traffic=n
+# =======luci-theme-maofan =========
+CONFIG_PACKAGE_maofan-data=y
+CONFIG_PACKAGE_maofan-stun=y
+CONFIG_PACKAGE_luci-app-maofan=y
+CONFIG_PACKAGE_luci-theme-maofan=y
+CONFIG_PACKAGE_nlbwmon=y
 
 # ==================== 设置向导 ====================
 CONFIG_PACKAGE_luci-app-netwizard=y
