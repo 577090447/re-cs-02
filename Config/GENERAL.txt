@@ -1,6 +1,6 @@
 # ==================== 主题 ====================
 CONFIG_PACKAGE_luci-theme-bootstrap=y
-CONFIG_PACKAGE_luci-theme-carbon=y
+CONFIG_PACKAGE_luci-theme-carbon=n
 
 # =======luci-theme-maofan =========
 CONFIG_PACKAGE_maofan-data=y
