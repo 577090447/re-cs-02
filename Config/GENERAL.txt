@@ -92,7 +92,7 @@ CONFIG_PACKAGE_curl=y
 CONFIG_PACKAGE_luci-compat=y
 
 # ==================== SONiC FullCone NAT ====================
-CONFIG_PACKAGE_fullconenat-sonic=y
+CONFIG_PACKAGE_fullconenat-sonic=n
 
 # ==================== Docker（雅典娜 USB3.0 挂盘）====================
 CONFIG_PACKAGE_luci-app-dockerman=y
