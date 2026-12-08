@@ -101,7 +101,7 @@ UPDATE_PACKAGE "luci-app-store" "linkease/istore" "main"
 #  luci-theme-carbon
 # UPDATE_PACKAGE "luci-theme-carbon" "mrjoechen/luci-theme-carbon" "main"
 UPDATE_PACKAGE "luci-theme-carbon" "577090447/luci-theme-carbon" "main"
-
+UPDATE_PACKAGE "luci-app-zwrt-turboacc" "AA9skillz-BN/luci-app-zwrt-turboacc" "main"
 UPDATE_PACKAGE "maofan" "guangyin53222/luci-theme-maofan" "main" "" "luci-theme-maofan luci-app-maofan maofan-data maofan-stun"
 
 #更新软件包版本
