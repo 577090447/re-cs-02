@@ -74,7 +74,7 @@ UPDATE_PACKAGE "quickfile" "sbwml/luci-app-quickfile" "main"
 
 UPDATE_PACKAGE "ddns-go" "sirpdboy/luci-app-ddns-go" "main"
 UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox ookla-speedtest"
-UPDATE_PACKAGE "netwizard" "sirpdboy/luci-app-netwizard" "main"
+# UPDATE_PACKAGE "netwizard" "sirpdboy/luci-app-netwizard" "main"
 UPDATE_PACKAGE "timecontrol" "sirpdboy/luci-app-timecontrol" "main"
 
 UPDATE_PACKAGE "natmapt" "muink/openwrt-natmapt" "master"
@@ -90,9 +90,9 @@ UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
 UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 # 过滤
-UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "open-app-filter luci-app-oaf oaf"
+# UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "open-app-filter luci-app-oaf oaf"
 # 文件管理
-UPDATE_PACKAGE "luci-app-harbor-file" "destan19/luci-app-harbor-file" "main"
+# UPDATE_PACKAGE "luci-app-harbor-file" "destan19/luci-app-harbor-file" "main"
 # 易有云 + iStore
 UPDATE_PACKAGE "linkease" "linkease/nas-packages" "master"
 UPDATE_PACKAGE "luci-app-linkease" "linkease/nas-packages-luci" "main"
@@ -103,7 +103,7 @@ UPDATE_PACKAGE "luci-app-store" "linkease/istore" "main"
 UPDATE_PACKAGE "luci-theme-carbon" "577090447/luci-theme-carbon" "main"
 # ====== TurboACC 网络加速中心 ======
 # UPDATE_PACKAGE "luci-app-turboacc" "Arthur97172/luci-app-turboacc" "main"
-UPDATE_PACKAGE "luci-app-zwrt-turboacc" "AA9skillz-BN/luci-app-zwrt-turboacc" "main"
+# UPDATE_PACKAGE "luci-app-zwrt-turboacc" "AA9skillz-BN/luci-app-zwrt-turboacc" "main"
 UPDATE_PACKAGE "maofan" "guangyin53222/luci-theme-maofan" "main" "" "luci-theme-maofan luci-app-maofan maofan-data maofan-stun"
 
 #更新软件包版本
