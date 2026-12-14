@@ -148,7 +148,7 @@ jobs:
           fi
 
           # 注入本地 package
-          for PKG in athena-led luci-app-athena-led; do
+          # for PKG in athena-led luci-app-athena-led; do
             if [ -d "$GITHUB_WORKSPACE/package/$PKG" ]; then
               mkdir -p "$GITHUB_WORKSPACE/wrt/package/$PKG"
               rsync -a --delete "$GITHUB_WORKSPACE/package/$PKG/" "$GITHUB_WORKSPACE/wrt/package/$PKG/"
