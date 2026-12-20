@@ -1,12 +1,19 @@
 # ==================== 主题 ====================
 CONFIG_PACKAGE_luci-theme-bootstrap=y
 CONFIG_PACKAGE_luci-theme-carbon=n
-# LuCI 应用
-CONFIG_PACKAGE_luci-app-zwrt-turboacc=y
+
+# tailscale 相关保留
+CONFIG_PACKAGE_tailscale=y
+CONFIG_PACKAGE_luci-app-tailscale=y
+CONFIG_PACKAGE_luci-i18n-tailscale-zh-cn=y
+CONFIG_PACKAGE_kmod-tun=y
+
+
 # 内核加速模块
-
+CONFIG_PACKAGE_luci-app-zwrt-turboacc=y
+CONFIG_PACKAGE_kmod-nft-offload=y
+CONFIG_PACKAGE_kmod-nft-fullcone=n
 CONFIG_PACKAGE_kmod-tcp-bbr=y
-
 
 # 基础依赖（通常已随 luci 选中）
 CONFIG_PACKAGE_firewall4=y
@@ -151,7 +158,7 @@ CONFIG_PACKAGE_kmod-nft-dup-inet=y
 CONFIG_PACKAGE_kmod-nft-fib=y
 CONFIG_PACKAGE_kmod-nft-nat=y
 CONFIG_PACKAGE_kmod-nft-netdev=y
-CONFIG_PACKAGE_kmod-nft-offload=n
+
 CONFIG_PACKAGE_kmod-nft-queue=y
 CONFIG_PACKAGE_kmod-nft-socket=y
 CONFIG_PACKAGE_kmod-nft-tproxy=y
