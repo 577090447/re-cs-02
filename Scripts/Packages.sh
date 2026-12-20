@@ -104,7 +104,10 @@ UPDATE_PACKAGE "luci-theme-carbon" "577090447/luci-theme-carbon" "main"
 # UPDATE_PACKAGE "luci-app-turboacc" "Arthur97172/luci-app-turboacc" "main"
 UPDATE_PACKAGE "luci-app-zwrt-turboacc" "AA9skillz-BN/luci-app-zwrt-turboacc" "main"
 UPDATE_PACKAGE "maofan" "guangyin53222/luci-theme-maofan" "main" "" "luci-theme-maofan luci-app-maofan maofan-data maofan-stun"
-
+# Tailscale 内核包（预编译二进制，仅 aarch64）
+# UPDATE_PACKAGE "tailscale"          "577090447/luci-app-tailscale" "main" "" "" "tailscale"
+# Tailscale LuCI 界面
+UPDATE_PACKAGE "luci-app-tailscale" "577090447/luci-app-tailscale" "main" "" "" "luci-app-tailscale"
 #更新软件包版本
 UPDATE_VERSION() {
 	local PKG_NAME=$1
