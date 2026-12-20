@@ -19,8 +19,6 @@ define Package/tailscale
 	URL:=https://tailscale.com
 	MAINTAINER:=VIKINGYFY
 	DEPENDS:=+kmod-tun +ca-bundle
-	# 不用 @(aarch64||arm64) 伪依赖：ImmortalWrt arch 形如 aarch64_cortex-a53，
-	# 伪依赖可能匹配不到导致包选不上；架构限制交给 workflow 的 TS_KERNEL 判定 + 二进制校验
 endef
 
 define Package/tailscale/description
@@ -44,7 +42,7 @@ endef
 
 define Package/tailscale/install
 	$(INSTALL_DIR) $(1)/usr/sbin
-	$(INSTALL_BIN) ./files/tailscaled $(1)/usr/sbin/tailscaled
+	$(INSTALL_BIN) ./files/usr/sbin/tailscaled $(1)/usr/sbin/tailscaled
 	$(LN) tailscaled $(1)/usr/sbin/tailscale
 endef
 
@@ -53,13 +51,11 @@ define Package/tailscale/postinst
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
 
-# 清理旧版残留在 network 上的 ts_managed 标记
 uci -q -X show network 2>/dev/null | sed -n 's/^\(network\.[^.]*\.ts_managed\)=.*/\1/p' | while read -r opt; do
 	uci -q delete "$$opt"
 done
 uci -q commit network 2>/dev/null || :
 
-# 清理旧版 firewall 残留段
 for sid in tailscale_zone tailscale_fwd_ts_lan tailscale_fwd_lan_ts tailscale_fwd_ts_wan tailscale_fwd_wan_ts; do
 	uci -q delete "firewall.$$sid"
 done
