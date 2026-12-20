@@ -8,8 +8,7 @@ PKG_VERSION:=1.106.6
 PKG_RELEASE:=1
 
 # 预编译二进制：不拉源码、不编译
-PKG_SOURCE:=none
-
+# 不设 PKG_SOURCE（留空即可），避免 buildroot 去下载名为 "none" 的文件
 include $(INCLUDE_DIR)/package.mk
 
 define Package/tailscale
@@ -19,9 +18,9 @@ define Package/tailscale
 	TITLE:=Tailscale (prebuilt aarch64 binary)
 	URL:=https://tailscale.com
 	MAINTAINER:=VIKINGYFY
-	DEPENDS:=@(aarch64||arm64) +kmod-tun +ca-bundle
-	# 不写 PKGARCH：buildroot 自动填目标真实架构
-	# （apk 体系下 arch 必须严格等于 aarch64_cortex-a53，写 aarch64 会装不上）
+	DEPENDS:=+kmod-tun +ca-bundle
+	# 不用 @(aarch64||arm64) 伪依赖：ImmortalWrt arch 形如 aarch64_cortex-a53，
+	# 伪依赖可能匹配不到导致包选不上；架构限制交给 workflow 的 TS_KERNEL 判定 + 二进制校验
 endef
 
 define Package/tailscale/description
@@ -33,6 +32,7 @@ endef
 
 # ===== 预编译二进制，跳过所有编译步骤 =====
 define Build/Prepare
+	mkdir -p $(PKG_BUILD_DIR)
 endef
 
 define Build/Configure
@@ -44,7 +44,7 @@ endef
 
 define Package/tailscale/install
 	$(INSTALL_DIR) $(1)/usr/sbin
-	$(INSTALL_BIN) ./files/usr/sbin/tailscaled $(1)/usr/sbin/tailscaled
+	$(INSTALL_BIN) ./files/tailscaled $(1)/usr/sbin/tailscaled
 	$(LN) tailscaled $(1)/usr/sbin/tailscale
 endef
 
@@ -71,7 +71,7 @@ endef
 define Package/tailscale/postrm
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
-rm -f /usr/bin/tailscale
+rm -f /usr/sbin/tailscale
 exit 0
 endef
 
