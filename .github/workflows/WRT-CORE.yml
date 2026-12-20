@@ -136,6 +136,7 @@ jobs:
       # ========== 注入 files/ + 本地 package（athena-led + tailscale）+ 清理国内镜像源 ==========
       - name: Inject Files & Local Packages
         run: |
+          set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/wrt"
 
           # 注入 files/
@@ -152,11 +153,12 @@ jobs:
           [ -d "$PKG_BASE" ] || PKG_BASE="$GITHUB_WORKSPACE/packages"
           echo "📦 PKG_BASE=$PKG_BASE"
 
-          # 架构判定：WRT_TARGET=mediatek 时看 SUBTARGET（filogic/mt798x 才是 aarch64）
+          # ===== 架构判定（补全 qualcommax：IPQ60xx/807x/50xx = Cortex-A53/A73 = aarch64）=====
           WRT_T="$WRT_TARGET"; WRT_ST="$WRT_SUBTARGET"
           case "$WRT_T-$WRT_ST" in
             aarch64-*|arm64-*|rockchip-*|bcm27xx-*|sunxi-*|armsr-armv8) TS_KERNEL=1 ;;
             mediatek-filogic*|mediatek-mt798*|ramips-mt798*) TS_KERNEL=1 ;;
+            qualcommax-ipq60xx|qualcommax-ipq807x|qualcommax-ipq50xx) TS_KERNEL=1 ;;
             *) TS_KERNEL=0 ;;
           esac
           echo "WRT_TARGET=$WRT_T SUBTARGET=$WRT_ST TS_KERNEL=$TS_KERNEL"
@@ -180,21 +182,29 @@ jobs:
             fi
           done
 
-          # 网页上传会丢执行位，补回来
+          # 网页上传会丢执行位，补回来（含 etc/init.d）
           for P in tailscale luci-app-tailscale; do
             D="$GITHUB_WORKSPACE/wrt/package/$P"
             [ -d "$D" ] || continue
             find "$D" -type f \( -name tailscaled -o -name "*.init" -o -name "*.sh" \) -exec chmod 0755 {} +
+            [ -d "$D/files/etc/init.d" ] && chmod 0755 "$D/files/etc/init.d/"* 2>/dev/null || true
             echo "✓ 执行位已修正: $P"
           done
 
-          if [ "$TS_KERNEL" != "1" ]; then
-            echo "⚠️ 非 aarch64 目标，跳过 tailscale 内核包，内核由 LuCI 页面下载"
-          fi
-
-          # 校验内核二进制架构
+          # ===== tailscale 内核包：aarch64 必须带 tailscaled 二进制（缺失则自动下载）=====
           BIN="$GITHUB_WORKSPACE/wrt/package/tailscale/files/tailscaled"
-          if [ -f "$BIN" ]; then
+          if [ "$TS_KERNEL" = "1" ]; then
+            if [ ! -f "$BIN" ]; then
+              echo "⚠️ tailscaled 不存在，自动下载 aarch64 版..."
+              mkdir -p "$(dirname "$BIN")"
+              TS_VER="1.106.7"
+              curl -sSL -o /tmp/ts.tar.gz \
+                "https://pkgs.tailscale.com/stable/tailscale_${TS_VER}_linux-aarch64.tar.gz"
+              tar -xzf /tmp/ts.tar.gz -C /tmp
+              cp "/tmp/tailscale_${TS_VER}_linux-aarch64/tailscaled" "$BIN"
+              chmod +x "$BIN"
+              echo "✅ 已自动下载 tailscaled"
+            fi
             echo "--- tailscaled info ---"
             file "$BIN" || true
             sha256sum "$BIN" || true
@@ -202,6 +212,9 @@ jobs:
               echo "❌ tailscaled 不是 aarch64，与当前目标 $WRT_T/$WRT_ST 不匹配！"
               exit 1
             fi
+            echo "✅ tailscaled 架构校验通过 (aarch64)"
+          else
+            echo "⚠️ 非 aarch64 目标（$WRT_T/$WRT_ST），跳过 tailscale 内核包，内核由 LuCI 页面下载"
           fi
 
           # 清掉 feeds 里同名上游 tailscale 包，避免 menuconfig 出现两个
@@ -284,10 +297,11 @@ jobs:
             cat $GITHUB_WORKSPACE/Config/$WRT_CONFIG.txt $GITHUB_WORKSPACE/Config/GENERAL.txt >> .config
           fi
 
-          # tailscale：内核包仅 aarch64 勾选，界面包全架构
+          # ===== tailscale：内核包仅 aarch64 勾选（补全 qualcommax），界面包全架构 =====
           case "$WRT_TARGET-$WRT_SUBTARGET" in
             aarch64-*|arm64-*|rockchip-*|bcm27xx-*|sunxi-*|armsr-armv8) echo "CONFIG_PACKAGE_tailscale=y" >> .config ;;
             mediatek-filogic*|mediatek-mt798*|ramips-mt798*) echo "CONFIG_PACKAGE_tailscale=y" >> .config ;;
+            qualcommax-ipq60xx|qualcommax-ipq807x|qualcommax-ipq50xx) echo "CONFIG_PACKAGE_tailscale=y" >> .config ;;
             *) echo "# CONFIG_PACKAGE_tailscale is not set" >> .config ;;
           esac
           echo "CONFIG_PACKAGE_luci-app-tailscale=y" >> .config
